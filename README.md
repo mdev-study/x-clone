@@ -1,73 +1,93 @@
-# React + TypeScript + Vite
+# X クローン - シンプルなツイート投稿アプリ
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+X（Twitter）風のシンプルなツイート投稿アプリケーションです。React + TypeScript + Vite で構築され、Supabase をバックエンドとして使用しています。
 
-Currently, two official plugins are available:
+## 機能
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- メールアドレスでのログイン・サインアップ
+- ツイートの投稿
+- タイムラインでのツイート表示
+- 自分のツイート削除
 
-## React Compiler
+## 技術スタック
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **フロントエンド**: React, TypeScript, Vite
+- **バックエンド**: Supabase (PostgreSQL, Auth)
+- **デプロイ**: Vercel
 
-## Expanding the ESLint configuration
+## ローカル開発
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### セットアップ
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### 環境変数設定
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+`.env.local` ファイルを作成し、以下の環境変数を設定します：
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
 ```
+VITE_SUPABASE_URL=<your-supabase-url>
+VITE_SUPABASE_ANON_KEY=<your-supabase-anon-key>
+```
+
+Supabase ダッシュボードから取得できます。
+
+### 開発サーバー起動
+
+```bash
+npm run dev
+```
+
+ブラウザで `http://localhost:5173` にアクセスします。
+
+### ビルド
+
+```bash
+npm run build
+```
+
+## デプロイ方法
+
+### GitHub へプッシュ
+
+```bash
+git remote add origin <your-github-repo-url>
+git push -u origin main
+```
+
+### Vercel へのデプロイ
+
+1. [Vercel](https://vercel.com) にログイン
+2. 「New Project」を選択
+3. GitHub リポジトリを接続
+4. 環境変数を設定：
+   - `VITE_SUPABASE_URL`
+   - `VITE_SUPABASE_ANON_KEY`
+5. デプロイ
+
+## フォルダ構成
+
+```
+src/
+├── components/
+│   ├── Auth.tsx           # ログイン・サインアップ
+│   ├── TweetForm.tsx      # ツイート投稿フォーム
+│   ├── TweetList.tsx      # ツイート一覧
+│   └── TweetItem.tsx      # 個別ツイート
+├── lib/
+│   └── supabase.ts        # Supabase クライアント設定
+├── types/
+│   └── index.ts           # 型定義
+└── App.tsx               # メインアプリケーション
+```
+
+## セキュリティ
+
+- 環境変数は `.env.local` で管理し、`.gitignore` に追加済み
+- Supabase RLS ポリシーで データアクセスを制御
+
+## ライセンス
+
+MIT
